@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Task | Todo App{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <!-- Left sidebar: title + description -->
+    <div class="form-sidebar">
+        <h1>Create Task</h1>
+        <p>Add a new task with title, details, deadline, and tags to keep your work organized.</p>
+    </div>
+
+    <!-- Right: the actual form -->
+    <div class="form-body">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" required placeholder="What needs to be done?" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Details</label>
+                <textarea name="details" placeholder="Add more context about this task..." class="form-control" style="min-height: 160px; resize: vertical;"></textarea>
+            </div>
+
+            <div class="inline-inputs form-group">
+                <div>
+                    <label class="form-label">Deadline</label>
+                    <input type="date" name="deadline" class="form-control">
+                </div>
+                <div>
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-control">
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Choose Existing Tags</label>
+                <div class="tag-select">
+                    {% for tag in tags %}
+                    <label class="tag-option">
+                        <input type="checkbox" name="tag_{{ tag.id }}">
+                        {{ tag.name }}
+                    </label>
+                    {% empty %}
+                    <p class="form-hint">No tags yet. Create one below.</p>
+                    {% endfor %}
+                </div>
+                <p class="form-hint">Select relevant tags for better organization.</p>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Create New Tag</label>
+                <input type="text" name="tag-name" placeholder="e.g. urgent, health, study" class="form-control">
+                <p class="form-hint">Type a name and press Enter to add a custom tag.</p>
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'home' %}" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

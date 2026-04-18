@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Todo App{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>My Tasks</h1>
+        <p>A clean list of all your tasks with quick actions.</p>
+    </div>
+    <a href="{% url 'add-task' %}" class="btn btn-primary">+ Add New Task</a>
+</div>
+
+<div class="task-list">
+    {% for task in tasks %}
+    <article class="task-item">
+        <div class="task-main">
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.details|default:"No description." }}</p>
+            <div class="meta-row">
+                <span class="badge {% if task.completed %}done{% else %}pending{% endif %}">
+                    {% if task.completed %}Completed{% else %}Pending{% endif %}
+                </span>
+                {% for tag in task.tags.all %}
+                <span class="badge tag">{{ tag.name }}</span>
+                {% endfor %}
+                <span class="meta-text">Deadline: {{ task.deadline|date:"F d, Y"|default:"No deadline" }}</span>
+            </div>
+        </div>
+        <div class="actions">
+            <a href="{% url 'task-update' task.id %}" class="btn btn-light">Edit</a>
+            <a href="{% url 'task-delete-confirm' task.id %}" class="btn btn-danger">Delete</a>
+        </div>
+    </article>
+    {% empty %}
+    <div style="text-align:center; padding: 80px 0; color: var(--text-muted);">
+        <p style="font-size: 18px;">No tasks yet. <a href="{% url 'add-task' %}" style="color:var(--indigo); font-weight:700;">Add your first task →</a></p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

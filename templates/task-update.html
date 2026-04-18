@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Task | Todo App{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-sidebar">
+        <h1>Update Task</h1>
+        <p>Edit the selected task's information and save your changes.</p>
+    </div>
+
+    <div class="form-body">
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control"
+                       value="{{ task.title }}" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Details</label>
+                <textarea name="details" class="form-control"
+                          style="min-height:160px; resize:vertical;">{{ task.details }}</textarea>
+            </div>
+
+            <div class="inline-inputs form-group">
+                <div>
+                    <label class="form-label">Deadline</label>
+                    <input type="date" name="deadline" class="form-control"
+                           value="{{ task.deadline|date:'Y-m-d' }}">
+                </div>
+                <div>
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-control">
+                        <option value="Pending" {% if not task.completed %}selected{% endif %}>Pending</option>
+                        <option value="Completed" {% if task.completed %}selected{% endif %}>Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Tags</label>
+                <div class="tag-select">
+                    {% for tag in tags %}
+                    <label class="tag-option">
+                        <input type="checkbox" name="tag_{{ tag.id }}"
+                               {% if tag in task.tags.all %}checked{% endif %}>
+                        {{ tag.name }}
+                    </label>
+                    {% empty %}
+                    <p class="form-hint">No tags available.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Add New Tag</label>
+                <input type="text" name="tag-name" class="form-control"
+                       placeholder="Type a new tag name">
+            </div>
+
+            <div class="form-actions">
+                <a href="{% url 'home' %}" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-primary">Update Task</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

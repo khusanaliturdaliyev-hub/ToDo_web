@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Task Detail | Todo App{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ task.title }}</h1>
+        <p>Task details and information.</p>
+    </div>
+    <div class="actions">
+        <a href="{% url 'home' %}" class="btn btn-light">← Back</a>
+        <a href="#" class="btn btn-light">Edit</a>
+        <a href="{% url 'task-delete-confirm' task.id %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+
+<div class="info-card">
+    <h2>Task Information</h2>
+    <div class="info-row">
+        <span class="info-label">Title</span>
+        <span class="info-value">{{ task.title }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Details</span>
+        <span class="info-value">{{ task.details|default:"No details provided." }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Tags</span>
+        <div class="meta-row">
+            {% for tag in task.tags.all %}
+            <span class="badge tag">{{ tag.name }}</span>
+            {% empty %}
+            <span style="color:var(--text-muted);">No tags</span>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Status</span>
+        <span class="badge {% if task.completed %}done{% else %}pending{% endif %}">
+            {% if task.completed %}Completed{% else %}Pending{% endif %}
+        </span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Deadline</span>
+        <span class="info-value">{{ task.deadline|date:"F d, Y"|default:"No deadline set" }}</span>
+    </div>
+</div>
+{% endblock %}

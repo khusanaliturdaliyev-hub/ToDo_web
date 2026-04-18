@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Task | Todo App{% endblock %}
+
+{% block content %}
+<div class="danger-page">
+    <div class="danger-card">
+        <div class="icon">⚠️</div>
+        <h1>Delete Task</h1>
+        <p>
+            Are you sure you want to delete<br>
+            <strong style="color: var(--text-main);">"{{ task.title }}"</strong>?<br>
+            This action cannot be undone.
+        </p>
+        <form action="{% url 'task-delete' task.id %}" method="POST">
+            {% csrf_token %}
+            <div class="danger-actions">
+                <a href="{% url 'home' %}" class="btn btn-light">Cancel</a>
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
